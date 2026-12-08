@@ -47,6 +47,7 @@ router.get("/", (req, res) => {
 router.post("/", async (req, res) => {
   try {
     const body = req.body;
+    console.log(`📨 POST webhook recibido: object=${body?.object} field=${body?.entry?.[0]?.changes?.[0]?.field}`);
     if (body.object === "whatsapp_business_account") {
       const entry      = body.entry?.[0];
       const changes    = entry?.changes?.[0];
