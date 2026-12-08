@@ -60,14 +60,17 @@ router.post("/", async (req, res) => {
         const telefono = msg.from;
 
         // Identificar empresa por el número de WhatsApp que recibió el mensaje
-        const { data: empresa } = await supabase
+        const { data: empresa, error: errEmpresa } = await supabase
           .from("empresas")
           .select("id, nombre, activo, whatsapp_number")
           .eq("whatsapp_phone_number_id", phoneNumId)
           .single();
 
         if (!empresa || !empresa.activo) {
-          console.warn(`⚠️ phone_number_id no reconocido o empresa inactiva: ${phoneNumId}`);
+          console.warn(
+            `⚠️ phone_number_id no reconocido o empresa inactiva: ${phoneNumId}`,
+            errEmpresa ? `| Supabase: ${errEmpresa.code} ${errEmpresa.message}` : `| empresa=${JSON.stringify(empresa)}`
+          );
           return res.sendStatus(200);
         }
 
