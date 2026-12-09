@@ -129,6 +129,7 @@ Crea un archivo `.env` en la raíz del bot con:
 ACCESS_TOKEN=         # Token de acceso permanente
 PHONE_NUMBER_ID=      # ID del número de WhatsApp
 VERIFY_TOKEN=         # Token que defines tú para verificar el webhook
+APP_SECRET=           # Secreto de la app de Meta (verifica la firma X-Hub-Signature-256)
 
 # Supabase
 SUPABASE_URL=         # URL del proyecto Supabase
